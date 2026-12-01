@@ -74,14 +74,7 @@ Neutree Enterprise adds the KV-Cache Manager, which goes one step further: repli
 
 ### Tuning for single-request speed and concurrency
 
-A configuration that is fast for a single request does not necessarily hold up under high concurrency, so tuning has to account for both.
-
-As an example, we tuned Qwen3.8-27B on a single NVIDIA RTX PRO 6000 at three levels: workload and inference configuration, the inference engine, and low-level kernels. Compared with the configuration recommended by the vLLM community:
-
-- **Single-request generation speed** rose from 79.6 to 137.7 tokens per second, about **73% faster**.
-- **Concurrent requests per GPU**, while holding at least 50 tokens per second for each session, rose from about 14 to 33–34, about **2.4× the capacity**.
-
-![Qwen3.8-27B results on a single NVIDIA RTX PRO 6000](/images/blog/release-1-3-0-qwen-benchmark.png)
+A configuration that is fast for a single request does not necessarily hold up under high concurrency, so tuning has to account for both. In this release cycle we tuned inference at three levels: workload and inference configuration, the inference engine, and low-level kernels. The approach and results will be covered in a dedicated post.
 
 ## A Highly Available Control Plane
 
