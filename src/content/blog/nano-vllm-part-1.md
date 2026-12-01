@@ -4,7 +4,7 @@ description: "When deploying large language models in production, the inference 
 pubDate: 2026-02-01
 coverImage: "/images/blog/nano-vllm-01.png"
 coverAlt: "Nano-vLLM Part 1"
-tags: ["vLLM", "engieneering", "inference engine"]
+tags: ["vLLM", "engineering", "inference engine"]
 ---
 
 ## Architecture, Scheduling, and the Path from Prompt to Token
