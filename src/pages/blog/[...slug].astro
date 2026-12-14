@@ -97,7 +97,7 @@ const description = post.data.description ?? "Neutree blog post";
     max-width: calc(var(--max-width-content) + 280px);
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: minmax(0, 1fr) 240px;
     gap: var(--spacing-2xl);
     align-items: start;
   }
@@ -243,6 +243,63 @@ const description = post.data.description ?? "Neutree blog post";
 
   .content :global(img:hover) {
     opacity: 0.9;
+  }
+
+  .content :global(.table-wrap) {
+    margin: var(--spacing-lg) 0 var(--spacing-xl);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .content :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .content :global(th),
+  .content :global(td) {
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .content :global(th) {
+    background: rgba(12, 40, 73, 0.04);
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .content :global(td) {
+    color: var(--color-text-secondary);
+  }
+
+  .content :global(td:first-child) {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  .content :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .content :global(tbody tr:hover) {
+    background: var(--color-bg-subtle);
+  }
+
+  @media (max-width: 767px) {
+    .content :global(table) {
+      font-size: 14px;
+    }
+
+    .content :global(th),
+    .content :global(td) {
+      padding: var(--spacing-xs) 10px;
+    }
   }
 
   @media (max-width: 1279px) {
@@ -396,7 +453,7 @@ const description = post.data.description ?? "Neutree blog post";
 
   @media (max-width: 1279px) {
     .layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .toc-sidebar {
@@ -406,6 +463,14 @@ const description = post.data.description ?? "Neutree blog post";
 </style>
 
 <script>
+  // Let wide tables scroll inside their own frame instead of the whole page
+  document.querySelectorAll(".content table").forEach((table) => {
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    table.replaceWith(wrap);
+    wrap.appendChild(table);
+  });
+
   // Image Lightbox
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById(
